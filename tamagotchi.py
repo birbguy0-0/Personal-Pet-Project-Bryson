@@ -15,6 +15,12 @@ def charizard():
     img_store.config(image=pic)
     img_store.image = pic
 
+    timer = 0
+
+    while True:
+        timer += 1
+
+
 button = tk.Frame(window)
 button.pack(pady=10)
 
