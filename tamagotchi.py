@@ -10,7 +10,7 @@ img_store.pack(fill="both", expand=True)
 
 def charizard():
     img = Image.open("006MS.png")
-    img = img.resize((400, 400))
+    img = img.resize((300, 300))
     pic = ImageTk.PhotoImage(img)
     img_store.config(image=pic)
     img_store.image = pic
