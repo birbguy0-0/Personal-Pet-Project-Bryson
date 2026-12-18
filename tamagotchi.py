@@ -9,10 +9,11 @@ img_store = tk.Label(window, bg="white")
 img_store.pack(fill="both", expand=True)
 
 press = False
+feed = None
 
 def fed():
     global feed, press
-    press = False
+    press = True
     print("Fed")
     feed.destroy()
     show("006MS.png")
@@ -25,11 +26,19 @@ def show(char):
     pic = ImageTk.PhotoImage(img)
     img_store.config(image=pic)
     img_store.image = pic
-    if char == "hungie.png" and not press:
+    if char == "hungie.png":
         feed = tk.Button(button, text="Feed", command=fed)
         feed.pack(side="bottom", padx=5)
-        press = True
+        press = False
+        window.after(5000, ded)
     c.destroy()
+
+def ded():
+    global press
+    if not press:
+        show("ded.png")
+        feed.destroy()
+        window.after(3000, window.destroy)
 
 def charizard():
     show("006MS.png")
